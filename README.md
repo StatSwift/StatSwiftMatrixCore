@@ -6,7 +6,7 @@
 - `MatrixProtocol` 另外提供 `element(row:column:)`。列、欄索引從零起算。`MatrixEntry` 表示一個座標及其值，矩陣建構器負責檢查範圍與重複值。
 - `ClosureOperator` 可由兩個閉包建立，使用者須確定它們是一對線性映射與轉置。每次呼叫都檢查維度和有限性。
 - `MatrixArithmetic` 提供長度檢查、補償內積及歐氏範數。需要逐項加總時可使用 `MatrixAccumulator`，在取值時檢查是否有限。
-- `GramComputable` 讓稠密與稀疏矩陣共用 `gram(dividingBy:reduction:)` 和 `gramParallel(dividingBy:reduction:parallelism:)`。運算是 XᵀX/d，不自動中心化。`.compensated` 對極端尺度欄對改用定點內積，`.exact` 對所有欄對使用定點內積。兩種儲存方式不需互相依賴。
+- [`GramComputable`](docs/cards/matrix-gram.md) 讓稠密與稀疏矩陣共用 `gram(dividingBy:reduction:)` 和 `gramParallel(dividingBy:reduction:parallelism:)`。運算是 XᵀX/d，不自動中心化。`.compensated` 對極端尺度欄對改用定點內積，`.exact` 對所有欄對使用定點內積。兩種儲存方式不需互相依賴。
 
 ## 極端量級和捨入
 
