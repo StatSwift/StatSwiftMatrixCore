@@ -36,16 +36,16 @@ public enum MatrixArithmetic {
 
 /// 補償加總。乘積或部分和溢位時，value 可能不是有限數值，請在取結果時檢查。
 public struct MatrixAccumulator: Sendable {
-    private var high = 0.0
-    private var low = 0.0
-    public init() {}
-    public var value: Double { high + low }
-    public mutating func add(_ term: Double) {
+    @usableFromInline internal var high = 0.0
+    @usableFromInline internal var low = 0.0
+    @inlinable public init() {}
+    @inlinable public var value: Double { high + low }
+    @inlinable public mutating func add(_ term: Double) {
         let next = high + term
         low += abs(high) >= abs(term) ? (high-next)+term : (term-next)+high
         high = next
     }
-    public mutating func addProduct(_ x: Double, _ y: Double) {
+    @inlinable public mutating func addProduct(_ x: Double, _ y: Double) {
         let term = x * y
         low += (-term).addingProduct(x,y)
         add(term)
