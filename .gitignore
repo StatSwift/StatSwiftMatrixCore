@@ -1,0 +1,9 @@
+.build/
+.swiftpm/
+*.xcodeproj/
+.DS_Store
+Package.resolved
+.claude/.idd/state/
+.claude/.idd/archive/
+.claude/.idd/tree-lock
+.claude/worktrees/
