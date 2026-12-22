@@ -21,6 +21,11 @@ other_implementations:
   source: Sources/StatSwiftSparseMatrix/Gram.swift
   test: Tests/StatSwiftSparseMatrixTests/GramTests.swift
   test_name: extremeShape
+- package: StatSwiftMatrixGPU
+  api: MatrixGPU.gram
+  source: Sources/StatSwiftMatrixGPU/MatrixGPU.swift
+  test: Tests/StatSwiftMatrixGPUTests/MatrixGPUTests.swift
+  test_name: rectangularProducts
 references:
 - https://netlib.org/blas/dsyrk.f
 - https://people.eecs.berkeley.edu/~aydin/spgemm_parco2019.pdf#page=2
@@ -38,6 +43,8 @@ formula_cards: []
 每個欄對依原始列序累加，最後將一側三角鏡射至另一側。循序與平行兩個入口使用相同的列序。預設 `.compensated` 追蹤乘積與加總餘數，當欄位量級可能造成溢位或遺失餘數時，該欄對改採[定點內積](matrix-exact-dot.md)。`.exact` 對每個欄對都使用定點內積，連同正除數一起在最後捨入。兩種策略均以實際傳入的矩陣值計算。
 
 ## 實作與驗算
+
+選用的 [MatrixGPU.gram](https://github.com/StatSwift/StatSwiftMatrixGPU/blob/main/Sources/StatSwiftMatrixGPU/MatrixGPU.swift) 支援除數為一的情況，採用不同的執行與驗算方式。在取得降低精度的明確許可後，將輸入展成稠密的 Float32 矩陣，使用 MPSGraph 計算 XᵀX。用原始 Double 輸入與定點內積逐一驗算回傳分量。要求零誤差時僅接受精確相等。見[實機測試](https://github.com/StatSwift/StatSwiftMatrixGPU/blob/main/Tests/StatSwiftMatrixGPUTests/MatrixGPUTests.swift)。
 
 | 入口 | 資料結構及限制 | 驗證依據 |
 | --- | --- | --- |

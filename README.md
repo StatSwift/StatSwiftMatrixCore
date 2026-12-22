@@ -10,6 +10,8 @@
 
 ## 極端量級和捨入
 
+[StatSwiftMatrixGPU](https://github.com/StatSwift/StatSwiftMatrixGPU) 可以直接讀取遵循 `MatrixProtocol` 的矩陣，在 GPU 上計算矩陣積、轉置和交叉乘積。該套件由使用者另行選用，核心維持原本的相依關係。矩陣入口以原始雙精度資料對每個結果做定點殘差驗算。
+
 [`MatrixArithmetic.exactDot`](docs/cards/matrix-exact-dot.md) 和 `ExactDotAccumulator` 對有限 Double 的乘積用定點整數累加。可先除以正數再做一次就近取偶。這適合驗算或處理中間乘積超出浮點範圍的情況。一般補償內積的記憶體及運算需求較低。
 
 ```swift
