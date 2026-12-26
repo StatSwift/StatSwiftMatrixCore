@@ -1,5 +1,7 @@
 # 矩陣介面與迭代法的來源
 
+> 共用文獻改由 [USL 的參考書庫](https://github.com/usl-stat/USL/blob/2dcb7ece761af108f70633579fd7e9644e54b998/references/matrix-core/README.md) 維護。此頁保留移入前的查閱紀錄與既有連結。新增或更正文獻請更新 USL 的 `references/matrix-core/README.md`。原始檔只留在本機 `references/sources/`。
+
 ## 共用矩陣協定及稠密參考運算
 
 以下均為 Codex 直接讀取原始規格。此處確認運算定義及適用條件，未主張浮點運算的嚴格誤差界。
