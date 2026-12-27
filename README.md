@@ -43,4 +43,4 @@ print(r.solution, r.residualNorm, r.stop)
 - `solve` 需要對稱正定算子。上例的解為 [1/11, 7/11]。非正曲率會回報錯誤，通過有限次迭代無法證明算子正定。
 - `leastSquares` 使用 CGLS，停止條件是常態方程殘差的範數。資料殘差可非零。病態問題應另檢查條件數，必要時採其他分解。兩者都在回傳前重新計算殘差，未達容許誤差時標示 `iterationLimit`，數值殘差不構成嚴格的解誤差界。
 
-Swift 6.0 以上，macOS 14 以上。執行 `swift test` 或 `swift test -c release`。請參閱[演算法依據](references/README.md)和[迭代法測試](Tests/StatSwiftMatrixCoreTests/IterativeSolverTests.swift)。
+Swift 6.0 以上，macOS 14 以上。執行 `swift test` 或 `swift test -c release`。請參閱[演算法依據](https://github.com/usl-stat/USL/blob/2dcb7ece761af108f70633579fd7e9644e54b998/references/matrix-core/README.md)和[迭代法測試](Tests/StatSwiftMatrixCoreTests/IterativeSolverTests.swift)。
