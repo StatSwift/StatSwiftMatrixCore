@@ -1,9 +1,9 @@
 <!-- statswift-guide:start 由 StatSwift 的 Tools/AgentGuides 產生，請勿手改這一段 -->
 # StatSwiftMatrixCore
 
-矩陣共用介面。共用矩陣協定、定點內積、對稱交叉乘積與不依賴儲存格式的迭代求解。
+矩陣共用介面。共用矩陣協定、定點內積、對稱交叉乘積與不依賴儲存格式的迭代求解。支援矩形算子的阻尼最小平方及殘差診斷。
 
-- 公開入口：`LinearOperator`
+- 公開入口：`LinearOperator`、`LSMR`
 - 不依賴其他 StatSwift 套件
 - 建置與測試：在這個 repo 的根目錄執行 `swift test`
 

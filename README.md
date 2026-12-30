@@ -44,3 +44,7 @@ print(r.solution, r.residualNorm, r.stop)
 - `leastSquares` 使用 CGLS，停止條件是常態方程殘差的範數。資料殘差可非零。病態問題應另檢查條件數，必要時採其他分解。兩者都在回傳前重新計算殘差，未達容許誤差時標示 `iterationLimit`，數值殘差不構成嚴格的解誤差界。
 
 Swift 6.0 以上，macOS 14 以上。執行 `swift test` 或 `swift test -c release`。請參閱[演算法依據](https://github.com/usl-stat/USL/blob/2dcb7ece761af108f70633579fd7e9644e54b998/references/matrix-core/README.md)和[迭代法測試](Tests/StatSwiftMatrixCoreTests/IterativeSolverTests.swift)。
+
+## 阻尼最小平方
+
+[LSMR](docs/cards/matrix-lsmr.md) 只需算子及其轉置，支援矩形、秩虧與阻尼問題。輸出分開記錄資料殘差與一階條件，並附迭代過程的條件數估計。見[可重現測試](Tests/StatSwiftMatrixCoreTests/LSMRTests.swift)。
